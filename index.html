@@ -62,14 +62,14 @@ img{max-width:100%;display:block}
 </style>
 <header class="hd" id="hd">
   <a class="mark" href="#top" aria-label="American Contemporary Ballet, back to top">ACB</a>
-  <nav class="nav" aria-label="Main"><a href="#season">Season</a><a href="#company">Company</a><a href="#support">Support</a><a href="#visit">Visit</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#season">Performances</a><a href="#company">About</a><a href="#support">Contribute</a><a href="#visit">Venue</a></nav>
   <button class="vbtn" id="vbtn" aria-pressed="false" aria-label="Pause background video" title="Pause background video">❚❚</button>
-  <a class="btn-sm" href="#season">Tickets</a>
+  <a class="btn-sm" href="#season">TICKETS</a>
   <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="menu" id="menu" hidden>
   <button class="menu-x" id="menuX">Close</button>
-  <a href="#season">Season &amp; tickets</a><a href="#company">Company</a><a href="#join">Auditions</a><a href="#support">Support</a><a href="#visit">Visit</a>
+  <a href="#season">Performances</a><a href="#company">About</a><a href="#join">Employment</a><a href="#support">Contribute</a><a href="#visit">Contact</a>
 </div>
 
 <style>
@@ -101,7 +101,7 @@ img{max-width:100%;display:block}
 @keyframes cue{60%,100%{transform:translateX(100%)}}
 .cap{max-width:min(88vw,520px);opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .8s var(--ease);pointer-events:none}
 .cap.on{opacity:1;transform:none;pointer-events:auto}
-.cap small{display:block;margin-bottom:12px;font:500 15px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.cap small{display:block;margin-bottom:12px;font:500 15px/1 var(--text);letter-spacing:.1em;color:var(--pink)}
 .cap h2{font:400 clamp(44px,5.6vw,80px)/1 var(--disp);letter-spacing:-.01em}
 .cap p{margin-top:14px;font-size:19px}
 .cap .pill{margin-top:26px}
@@ -109,7 +109,7 @@ img{max-width:100%;display:block}
 .rail a{display:grid;justify-items:end;gap:4px;padding:10px 0;text-decoration:none;text-align:right;color:var(--mute);transition:color .4s}
 .rail a b{display:flex;align-items:center;gap:14px;font:400 22px/1.1 var(--disp)}
 .rail a b::after{content:"";width:16px;height:1px;background:currentColor;transition:width .6s var(--ease),background .4s}
-.rail a small{margin-right:30px;font-size:14px}
+.rail a small{margin-right:30px;font-size:13px;letter-spacing:.06em}
 .rail a:hover,.rail a.on{color:var(--ink)}
 .rail a.on b::after{width:44px;background:var(--pink)}
 @media(max-width:900px){.rail{display:none}.shade{background:linear-gradient(0deg,rgba(7,4,7,.94),rgba(7,4,7,0) 58%)}.intro p{font-size:17px}}
@@ -124,14 +124,14 @@ img{max-width:100%;display:block}
     <div class="load" id="load"><i id="loadBar"></i></div>
     <div class="intro" id="intro">
       <h1><span>American</span><span>Contemporary</span><span>Ballet</span></h1>
-      <p>Ballet to live music in downtown Los Angeles.</p>
-      <span class="cue"><i></i>Scroll for Season XV</span>
+      <p>2026 – 2027 season</p>
+      <span class="cue"><i></i>Scroll</span>
     </div>
     <div class="cap" id="cap" aria-live="polite">
       <small id="capK"></small>
       <h2 id="capT"></h2>
       <p id="capD"></p>
-      <a class="pill" id="capA" href="#season">Choose a date</a>
+      <a class="pill" id="capA" href="#season">GET TICKETS</a>
     </div>
     <ol class="rail" id="rail" aria-label="Season XV performances"></ol>
   </div>
@@ -146,10 +146,14 @@ img{max-width:100%;display:block}
 .prod{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:10px;padding:34px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
 .prod>*{grid-column:1}
 .prod>.p-b{grid-column:2;grid-row:1 / span 3;align-self:center;margin-top:0}
-.prod>.perfs{grid-column:1 / -1}
+.prod>.perfs,.prod>.p-w{grid-column:1 / -1}
+.perf.out>div>small{color:var(--pink)}
 .p-t{font:400 clamp(34px,3.8vw,52px)/1.05 var(--disp);letter-spacing:-.01em;transition:color .5s var(--ease)}
 .p-d{font-size:18px}
-.p-d b{font-weight:500;color:var(--pink)}
+.p-d{letter-spacing:.04em}
+.p-m{font-size:16px;color:var(--mute)}
+.p-w{font-size:16px;color:var(--mute);max-width:60ch}
+.s-foot{margin-top:28px;font-size:16px;max-width:60ch}
 .p-l{max-width:46ch;color:var(--mute)}
 .p-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .prod.on .p-t{color:var(--pink)}
@@ -159,7 +163,7 @@ img{max-width:100%;display:block}
 .perf small{display:block;font-size:15px;color:var(--mute)}
 .perf a{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:1px solid rgba(247,236,241,.5);border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
 .perf a:hover{background:var(--pink);border-color:var(--pink);color:var(--noir)}
-.perf.out>div>span{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(247,236,241,.5)}
+.perf.out>div>span{color:var(--mute)}
 .perf.out>div>small{color:var(--pink)}
 @media(max-width:760px){.prods{margin-top:28px}.prod{grid-template-columns:minmax(0,1fr)}.prod>.p-b{grid-column:1;grid-row:auto;margin-top:10px}}
 </style>
@@ -167,25 +171,26 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <div class="s-head">
       <div>
-        <span class="eyebrow">Season XV · 2026/27</span>
-        <h2 class="h2">Season &amp; tickets</h2>
+        <span class="eyebrow">Season XV</span>
+        <h2 class="h2">Performances</h2>
       </div>
       <div>
-        <p class="lede">Every performance is at ACB Studio, downtown, with a live orchestra.</p>
+        <p class="lede">2026 – 2027 season</p>
         <div class="s-links">
-          <a class="pill ghost" href="https://us.patronbase.com/_ACBDances/Seasons" target="_blank" rel="noopener">Season tickets ↗<span class="sr"> (opens the box office in a new tab)</span></a>
+          <a class="pill ghost" href="https://us.patronbase.com/_ACBDances/Seasons" target="_blank" rel="noopener">2026/27 SEASON TICKETS ↗<span class="sr"> (opens the box office in a new tab)</span></a>
         </div>
       </div>
     </div>
       <ol class="prods" id="prods">
-        <noscript><li class="prod"><h3 class="p-t">Season XV</h3><p class="p-l">The Nutcracker Suite, Nov 28 – Dec 24. Jazz II: Birth of Cool, Mar 12 – Apr 3. Summer Premieres, Jun 4 – 19.</p><div class="p-b"><a class="pill" href="https://us.patronbase.com/_ACBDances/Productions">Buy tickets</a></div></li></noscript>
+        <noscript><li class="prod"><h3 class="p-t">Season XV</h3><div class="p-b"><a class="pill" href="https://us.patronbase.com/_ACBDances/Productions">2026/27 INDIVIDUAL TICKETS</a></div></li></noscript>
       </ol>
+      <p class="lede s-foot">Ticket sales benefit American Contemporary Ballet, a 501c3 nonprofit performing arts organization.</p>
   </div>
 </section>
 
 <style>
 .co-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:end}
-.big{font:400 clamp(34px,4vw,56px)/1.1 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.big{font:400 clamp(30px,3.3vw,46px)/1.15 var(--disp);text-wrap:balance}
 .co-t p{color:var(--mute);max-width:46ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
 .facts dt{font-size:15px;color:var(--mute)}
@@ -203,29 +208,23 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <div class="co-g">
       <div>
-        <span class="eyebrow">The company</span>
-        <h2 class="big">Classical and contemporary at once, and always danced to live music.</h2>
+        <span class="eyebrow">About · Mission and Vision</span>
+        <h2 class="big">To renew ballet as a cultural force while retaining its timelessness, fusing the classical and contemporary in a way that is electric for today’s audience. And to provide the best option for a night out.</h2>
       </div>
       <div class="co-t">
-        <p>New ballets by founder and artistic director Lincoln Jones, works by George Balanchine, and Fred Astaire’s choreography, reconstructed. Staged in places built for something else.</p>
-        <dl class="facts">
-          <div><dt>Dancers</dt><dd>16</dd></div>
-          <div><dt>Performances</dt><dd>50+ a year</dd></div>
-          <div><dt>Season</dt><dd>38 weeks</dd></div>
-          <div><dt>Director</dt><dd>Lincoln Jones</dd></div>
-        </dl>
+        <p>ACB began performing in a warehouse with just two dancers. It has grown to a company of 16 dancers, with a 38 week season, and four programs annually comprising more than 50 performances.</p>
       </div>
     </div>
     <blockquote class="quote"><p>“If you think you don’t like ballet, it’s because you’ve never seen American Contemporary Ballet.”</p><cite>The Ballet Herald</cite></blockquote>
     <div class="dancers">
-      <h3>The dancers</h3>
+      <h3>Dancers</h3>
       <ul>
         <li>Hannah Barr</li><li>Cooper Blankenburg</li><li>Tatiana Burns</li><li>Annette Cherkasov</li>
         <li>Ruthie Dalby</li><li>Madeline Houk</li><li>Cecelia Johnson</li><li>Mckenzie Lewis</li>
         <li>Victoria Manning Long</li><li>Lulu Manzur</li><li>Vanessa Meikle</li><li>Blair Mendes</li>
         <li>Maté Szentes</li><li>Sarah Yoak</li>
       </ul>
-      <p>With a live orchestra of Los Angeles musicians. Guest artists have included Martin Chalifour of the LA Philharmonic and Hilary Hahn.</p>
+      <p>American Contemporary Ballet always performs to live music, and partners with some of the finest musicians in Los Angeles.</p>
     </div>
   </div>
 </section>
@@ -242,22 +241,23 @@ img{max-width:100%;display:block}
 </style>
 <section class="band onvid" id="join">
   <div class="wrap">
-    <span class="eyebrow">Auditions &amp; training</span>
-    <h2 class="h2">Dance with us</h2>
+    <h2 class="h2">Employment</h2>
     <div class="two">
       <div class="card">
-        <h3>Company auditions, 2027–28</h3>
-        <dl class="kv">
-          <dt>Los Angeles</dt><dd>Sun, Feb 7, 2027, 11am, ACB Studio</dd>
-          <dt>New York</dt><dd>Sun, Feb 14, 2027, School of American Ballet</dd>
-          <dt>Fee</dt><dd>$25; registration opens at 10am</dd>
-        </dl>
-        <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSfAbn2nbLveCdoRE-SQvJML3LuG2Zp1eek3SEAGESyokhPZ9g/viewform" target="_blank" rel="noopener">Pre-register ↗</a>
+        <h3>27-28 Audition Information</h3>
+        <p>Sunday, February 7, 2027 11:00AM in Los Angeles at ACB Studios</p>
+        <p>Sunday, February 14, 2027 11:00AM in New York City at School of American Ballet</p>
+        <p>Registration 10am, Audition 11am, $25 fee</p>
+        <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSfAbn2nbLveCdoRE-SQvJML3LuG2Zp1eek3SEAGESyokhPZ9g/viewform" target="_blank" rel="noopener">REQUIRED PRE-REGISTRATION FORM ↗</a>
       </div>
       <div class="card">
         <h3>Trainee Program</h3>
-        <p>A season inside the company for dancers aged 18 to 22. September to June, $5,500.</p>
-        <a class="pill ghost" href="mailto:auditions@acbdances.com?subject=Trainee%20Program">auditions@acbdances.com</a>
+        <dl class="kv">
+          <dt>DATES:</dt><dd>September, 2026- June, 2027</dd>
+          <dt>TUITION:</dt><dd>$5,500</dd>
+          <dt>AGE:</dt><dd>18-22 years</dd>
+        </dl>
+        <a class="pill ghost" href="mailto:auditions@acbdances.com">auditions@acbdances.com</a>
       </div>
     </div>
   </div>
@@ -278,26 +278,26 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <div class="s-head">
       <div>
-        <span class="eyebrow">Support</span>
-        <h2 class="h2">Join the Ballet Society</h2>
+        <span class="eyebrow">Contribute</span>
+        <h2 class="h2">Support American Contemporary Ballet</h2>
       </div>
       <div>
-        <p class="lede">ACB is a nonprofit. Members meet the artists, watch rehearsals and book first.</p>
-        <div class="s-links"><a class="pill" href="https://acbdances.networkforgood.com/" target="_blank" rel="noopener">Give ↗<span class="sr"> (opens in a new tab)</span></a></div>
+        <p class="lede">Join Ballet Society or above today and support "...one of America's most adventurous and exciting ballet companies..." (Jim Svejda, KUSC)</p>
+        <div class="s-links"><a class="pill" href="https://acbdances.networkforgood.com/" target="_blank" rel="noopener">CONTRIBUTE ↗<span class="sr"> (opens in a new tab)</span></a></div>
       </div>
     </div>
     <div class="match" id="match">
-      <p><b>Gifts are matched until December 31,</b> dollar for dollar, up to $25,000.</p>
+      <p>Now through December 31, 2026, thanks to a generous donor, every gift will be matched dollar for dollar, up to a total of $25,000, doubling the impact of your contribution.</p>
     </div>
     <ul class="tiers">
       <li><b>$500</b><span>Ballet Society</span></li>
       <li><b>$1,000</b><span>Ballet Society Plus</span></li>
       <li><b>$2,500</b><span>Ballet Society Premium</span></li>
-      <li><b>$5,000</b><span>Director’s Circle</span></li>
-      <li><b>$10,000</b><span>Producer’s Circle</span></li>
+      <li><b>$5,000</b><span>Director's Circle</span></li>
+      <li><b>$10,000</b><span>Producer's Circle</span></li>
       <li><b>$25,000</b><span>Leadership Circle</span></li>
     </ul>
-    <p class="lede">Questions about giving: <a href="mailto:olivia.ingram@acbdances.com">olivia.ingram@acbdances.com</a></p>
+    <p class="lede">Donor/Ballet Society Inquiries<br>Olivia Ingram: <a href="mailto:olivia.ingram@acbdances.com">olivia.ingram@acbdances.com</a></p>
   </div>
 </section>
 
@@ -312,7 +312,7 @@ img{max-width:100%;display:block}
 .nl input:focus-visible{outline:2px solid var(--noir)}
 .nl button{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--noir);color:var(--pink);font:500 16px/1 var(--text);cursor:pointer}
 .nl-msg{min-height:1.6em;margin-top:12px;font-weight:500}
-.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:clamp(64px,9vw,112px);padding-top:30px;border-top:1px solid rgba(18,5,9,.3)}
+.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:clamp(48px,6vw,80px);padding-top:30px;border-top:1px solid rgba(18,5,9,.3)}
 .c-grid h3{margin-bottom:10px;font:500 15px/1.4 var(--text);letter-spacing:.1em;text-transform:uppercase}
 .c-grid p{font-weight:500}
 .c-grid p+p{margin-top:10px}
@@ -322,48 +322,43 @@ img{max-width:100%;display:block}
 </style>
 <section class="band close" id="visit">
   <div class="wrap">
-    <div class="c-top">
-      <h2 class="huge">Take your seat.</h2>
-      <div class="c-f">
-        <p>News and first word on new programs.</p>
-        <form class="nl" id="nl" novalidate>
-          <label class="sr" for="nlEmail">Email address</label>
-          <input id="nlEmail" type="email" placeholder="Your email" autocomplete="email" required>
-          <button type="submit">Join the list</button>
-        </form>
-        <p class="nl-msg" id="nlMsg" role="status"></p>
-      </div>
-    </div>
+    <h2 class="huge">Contact Us</h2>
     <div class="c-grid">
-      <div><h3>Venue</h3><p>ACB Studio, Bank of America Plaza<br>333 S Hope St, Suite C-150<br>Los Angeles, CA 90071</p><p>Take the garage elevator to level CO, then the glass doors to the Rotunda. <a href="https://www.google.com/maps/search/?api=1&amp;query=333+S+Hope+St+Los+Angeles+CA+90071" target="_blank" rel="noopener">Map ↗</a></p></div>
-      <div><h3>Parking</h3><p>Plaza garage, $20 evenings and weekends.</p><p>Metro bus stops at Hope &amp; 3rd and Hope &amp; 4th.</p></div>
-      <div><h3>Box office</h3><p><a href="mailto:tickets@acbdances.com">tickets@acbdances.com</a><br><a href="tel:+12133043408">213.304.3408</a><br>General: <a href="mailto:acb@acbdances.com">acb@acbdances.com</a></p><p><a href="https://www.instagram.com/americancontemporaryballet/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/americancontemporaryballet/" target="_blank" rel="noopener">Facebook</a></p></div>
+      <div><h3>ACB Studio</h3><p>Bank of america plaza<br>333 S Hope Street.<br>Suite C-150<br>Los Angeles, Ca, 90071</p><p>From the parking garage, take the parking elevator to the concourse level "CO" and proceed past the glass doors leading to the Rotunda.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=333+S+Hope+St+Los+Angeles+CA+90071" target="_blank" rel="noopener">click for a map to the S Hope Street entrance</a></p></div>
+      <div><h3>ACB Studio parking</h3><p>Bank of America Plaza has an underground parking garage located at 333 S Hope Street. The parking rate is $20.00 on weekday evenings and weekends.</p><p>Metro: Hope St &amp; 4th St (Arriving); Hope &amp; 3rd St; Hope NB &amp; 4th FS; Hope St &amp; 3d St (Northbound)</p></div>
+      <div><h3>Box office &amp; contact</h3><p><a href="mailto:tickets@acbdances.com">tickets@acbdances.com</a></p><p>General<br><a href="mailto:acb@acbdances.com">acb@acbdances.com</a><br>P: <a href="tel:+12133043408">213.304.3408</a></p><p>Follow us:<br><a href="https://www.instagram.com/americancontemporaryballet/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/americancontemporaryballet/" target="_blank" rel="noopener">Facebook</a></p></div>
     </div>
-    <div class="ft"><span>© 2026 American Contemporary Ballet, a 501(c)(3) nonprofit</span><a href="#top">Back to top ↑</a></div>
+    <div class="ft"><span>AMERICAN CONTEMPORARY BALLET</span><a href="#top">Back to Top ↑</a></div>
   </div>
 </section>
 
 <script>
 /* ===== Season data: edit this block each season. =====
+   ALL TEXT HERE IS ACB'S OWN, copied from acbdances.com: do not write new copy.
    Each performance is "YYYY-MM-DD HH:MM" in Los Angeles time; add " sold" when it sells out.
    url is the show's PatronBase page. Past performances hide themselves; a show with none left disappears
    from the season list and from the scroll chapters. */
 const BOX = 'https://us.patronbase.com/_ACBDances/Productions/';
 const WAITLIST = 'tickets@acbdances.com';
 const SHOWS = [
-  { id: 'nutcracker', title: 'The Nutcracker Suite', url: BOX + '32/Performances', price: '$75–$135',
-    blurb: 'ACB’s immersive winter wonderland. Music by Tchaikovsky, 75 minutes.',
+  { id: 'nutcracker', title: 'The Nutcracker Suite', url: BOX + '32/Performances',
+    dates: 'NOVEMBER 28 – DECEMBER 24', price: 'TICKETS $75–$135',
+    blurb: 'If you can find where it snows in LA, you’ll find magic. ACB\'s immersive wonderland is quick to sell out. Don\'t miss it.',
+    meta: ['Run time: 75 minutes', 'Created by Lincoln Jones', 'Music by Pyotr Ilyich Tchaikovsky'],
+    waitlist: '*To be placed on the waitlist for sold-out performances, please email tickets@acbdances.com.',
     perfs: ['2026-11-28 14:00','2026-11-28 17:00','2026-11-29 14:00','2026-11-29 17:00','2026-12-03 20:00 sold','2026-12-04 20:00 sold',
       '2026-12-05 14:00 sold','2026-12-05 17:00','2026-12-06 14:00 sold','2026-12-06 17:00 sold','2026-12-10 20:00','2026-12-11 20:00',
       '2026-12-12 14:00 sold','2026-12-12 17:00','2026-12-13 14:00 sold','2026-12-13 17:00','2026-12-17 20:00','2026-12-18 20:00',
       '2026-12-19 14:00 sold','2026-12-19 17:00','2026-12-20 14:00 sold','2026-12-20 17:00 sold','2026-12-23 20:00','2026-12-24 13:00 sold'] },
-  { id: 'jazz', title: 'Jazz II: Birth of Cool', url: BOX + '34/Performances', price: '$65–$140',
-    blurb: 'Jazz I was New Orleans at the end of the 1920s. Now, the Birth of Cool.',
-    note: { '2027-03-12': 'Opening night, champagne reception' },
+  { id: 'jazz', title: 'Jazz II: Birth of Cool', url: BOX + '34/Performances',
+    dates: 'MARCH 12 – APRIL 03', price: 'TICKETS $65-$140',
+    blurb: 'ACB Jazz I immersed audiences in the world of New Orleans at the end of the 1920s. Now witness the Birth of Cool.',
+    note: { '2027-03-12': '*Opening night champagne reception' },
     perfs: ['2027-03-12 20:00','2027-03-13 20:00','2027-03-19 20:00','2027-03-20 20:00','2027-03-25 20:00','2027-03-26 20:00',
       '2027-03-27 20:00','2027-04-01 20:00','2027-04-02 20:00','2027-04-03 20:00'] },
-  { id: 'summer', title: 'Summer Premieres', url: BOX + '35/Performances', price: '$65–$140',
-    blurb: 'Ballet’s great legacy beside new ballets made in LA, for LA.',
+  { id: 'summer', title: 'Summer Premieres', url: BOX + '35/Performances',
+    dates: 'JUNE 04 – 19', price: 'TICKETS $65 - $140',
+    blurb: 'Each season, ACB presents the pinnacle of ballet’s legacy alongside ballets made in LA, for LA. This June, experience what’s next.',
     perfs: ['2027-06-04 20:00','2027-06-05 20:00','2027-06-11 20:00','2027-06-12 20:00','2027-06-17 20:00','2027-06-18 20:00','2027-06-19 20:00'] },
 ];
 const MATCH_ENDS = '2027-01-01 00:00'; // the matching-gift line hides itself after this
@@ -379,39 +374,39 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
     return new Date(dst ? guess - 3600e3 : guess);
   };
   const TZ = { timeZone: 'America/Los_Angeles' };
-  const fmtDay = new Intl.DateTimeFormat('en-US', { ...TZ, weekday: 'short', month: 'short', day: 'numeric' });
-  const fmtMD = new Intl.DateTimeFormat('en-US', { ...TZ, month: 'short', day: 'numeric' });
+  const fmtW = new Intl.DateTimeFormat('en-US', { ...TZ, weekday: 'long' }), fmtM = new Intl.DateTimeFormat('en-US', { ...TZ, month: 'long' }), fmtD = new Intl.DateTimeFormat('en-US', { ...TZ, day: '2-digit' });
+  const fmtDay = d => `${fmtW.format(d)}, ${fmtM.format(d)} ${fmtD.format(d)}`;
   const fmtTime = d => new Intl.DateTimeFormat('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' }).format(d).replace(':00', '').replace(' ', '').toLowerCase();
-  const range = (a, b) => { const x = fmtMD.format(a), y = fmtMD.format(b); return x + ' – ' + (x.slice(0, 3) === y.slice(0, 3) ? y.slice(4) : y); };
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = new Date();
 
   const shows = SHOWS.map(s => {
     const all = s.perfs.map(p => ({ at: laDate(p), sold: / sold$/.test(p), key: p.slice(0, 10) }));
     const left = all.filter(p => p.at > now);
-    return { ...s, all, left, dates: range(all[0].at, all[all.length - 1].at), playing: left.length && all[0].at <= now };
+    return { ...s, all, left };
   }).filter(s => s.left.length);
-  const status = s => s.playing ? 'Now playing' : 'Opens ' + fmtMD.format(s.left[0].at);
 
   // ---- season list ----
   const list = document.getElementById('prods');
   list.innerHTML = shows.map((s, i) => {
     const rows = s.left.map(p => {
-      const label = fmtDay.format(p.at) + ', ' + fmtTime(p.at);
-      const note = p.sold ? '<small>Sold out</small>' : s.note && s.note[p.key] ? `<small>${esc(s.note[p.key])}</small>` : '';
+      const label = fmtDay(p.at) + ' at ' + fmtTime(p.at);
+      const note = p.sold ? '<small>SOLD OUT</small>' : s.note && s.note[p.key] ? `<small>${esc(s.note[p.key])}</small>` : '';
       const act = p.sold
-        ? `<a href="mailto:${WAITLIST}?subject=${encodeURIComponent('Waitlist: ' + s.title + ', ' + label)}">Waitlist</a>`
-        : `<a href="${s.url}" target="_blank" rel="noopener">Book<span class="sr"> ${esc(s.title)}, ${label} (opens the box office in a new tab)</span></a>`;
+        ? `<a href="mailto:${WAITLIST}">Waitlist<span class="sr"> ${esc(s.title)}, ${label}</span></a>`
+        : `<a href="${s.url}" target="_blank" rel="noopener">TICKETS<span class="sr"> ${esc(s.title)}, ${label}</span></a>`;
       return `<li class="perf${p.sold ? ' out' : ''}"><div><span>${label}</span>${note}</div>${act}</li>`;
     }).join('');
     return `<li class="prod${i ? '' : ' on'}" id="show-${s.id}">
       <h3 class="p-t">${esc(s.title)}</h3>
-      <p class="p-d"><b>${status(s)}</b> · ${s.dates} · <span style="white-space:nowrap">${s.price}</span></p>
+      <p class="p-d">${esc(s.dates)} · <span style="white-space:nowrap">${esc(s.price)}</span></p>
       <p class="p-l">${esc(s.blurb)}</p>
-      <div class="p-b"><button class="pill" type="button" aria-expanded="false" aria-controls="perfs-${s.id}">Choose a date</button></div>
-      <ul class="perfs" id="perfs-${s.id}" hidden aria-label="Performances of ${esc(s.title)}">${rows}</ul>
+      ${s.meta ? `<p class="p-m">${s.meta.map(esc).join('<br>')}</p>` : ''}
+      <div class="p-b"><button class="pill" type="button" aria-expanded="false" aria-controls="perfs-${s.id}">GET TICKETS</button></div>
+      <ul class="perfs" id="perfs-${s.id}" hidden aria-label="${esc(s.title)}">${rows}</ul>
+      ${s.waitlist ? `<p class="p-w perfs-note" hidden>${esc(s.waitlist)}</p>` : ''}
     </li>`;
-  }).join('') || '<li class="prod"><p class="p-l">The next season will be announced soon. <a href="https://us.patronbase.com/_ACBDances/Productions">See the box office</a>.</p></li>';
+  }).join('') || '<li class="prod"><div class="p-b"><a class="pill" href="https://us.patronbase.com/_ACBDances/Productions">2026/27 INDIVIDUAL TICKETS</a></div></li>';
 
   const prods = [...list.querySelectorAll('.prod')];
   const pick = i => prods.forEach((q, j) => q.classList.toggle('on', i === j));
@@ -420,7 +415,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
     if (!b) return;
     v = v ?? ul.hidden;
     ul.hidden = !v; b.setAttribute('aria-expanded', String(v));
-    b.textContent = v ? 'Hide dates' : 'Choose a date';
+    const w = el.querySelector('.perfs-note'); if (w) w.hidden = !v;
   };
   prods.forEach((el, i) => {
     el.addEventListener('mouseenter', () => pick(i));
@@ -438,7 +433,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
   // ---- scroll chapters: one per show, spread over the film after the title ----
   const rail = document.getElementById('rail');
   rail.innerHTML = shows.map((s, i) => `<li><a href="#show-${s.id}" data-at="${(.5 + i * (DUR - .5) / shows.length).toFixed(2)}"
-    data-k="${status(s)}" data-d="${esc(s.dates + ' · ' + s.blurb)}"><b>${esc(s.title)}</b><small>${s.dates}</small></a></li>`).join('');
+    data-k="${esc(s.dates)}" data-d="${esc(s.blurb)}"><b>${esc(s.title)}</b><small>${esc(s.dates)}</small></a></li>`).join('');
 
   if (now >= laDate(MATCH_ENDS)) document.getElementById('match').hidden = true;
 }
@@ -519,7 +514,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
     capTimer = setTimeout(() => {
       const x = chapters[c];
       capK.textContent = x.k; capT.textContent = x.name; capD.textContent = x.d; capA.href = x.href;
-      capA.innerHTML = 'Choose a date<span class="sr"> for ' + x.name + '</span>';
+      capA.innerHTML = 'GET TICKETS<span class="sr"> ' + x.name + '</span>';
       cap.classList.add('on');
     }, reduce ? 0 : 260);
   }
@@ -591,14 +586,6 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => openMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) openMenu(false); });
 
-  // ---- newsletter (not connected yet: nothing is sent) ----
-  $('nl').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = $('nlEmail').value.trim();
-    $('nlMsg').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
-      ? 'Thank you. This form is not connected to a mailing list yet, so nothing was sent.'
-      : 'Please enter a valid email address.';
-  });
 }
 </script>
 </body>
