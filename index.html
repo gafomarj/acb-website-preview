@@ -65,6 +65,7 @@ img{max-width:100%;display:block}
 <header class="hd" id="hd">
   <a class="mark" href="#top"><img src="img/acb-logo.png" alt="American Contemporary Ballet" width="82" height="44"></a>
   <nav class="nav" aria-label="Main"><a href="#season">Performances</a><a href="#company">About</a><a href="#support">Contribute</a><a href="#visit">Venue</a></nav>
+  <div class="ver" id="ver" role="group" aria-label="Dancer in the scroll film"><button type="button" data-set="real" aria-pressed="true">Real</button><button type="button" data-set="rendered" aria-pressed="false">Rendered</button></div>
   <button class="vbtn" id="vbtn" aria-pressed="false" aria-label="Pause background video" title="Pause background video">❚❚</button>
   <a class="btn-sm" href="#season">TICKETS</a>
   <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -89,10 +90,12 @@ img{max-width:100%;display:block}
 .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cv.cg{filter:saturate(.5) brightness(.95)}
-.ver{position:absolute;top:84px;right:max(5vw,20px);z-index:3;display:flex;border:1px solid rgba(247,236,241,.45)}
+.ver{position:relative;display:flex;flex:none;border:1px solid rgba(247,236,241,.45)}
+.ver button{white-space:nowrap}
+.ver.off{display:none}
 .ver button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);font:500 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .ver button[aria-pressed=true]{background:var(--ink);color:var(--noir)}
-@media(max-width:760px){.ver{top:76px}}
+@media(max-width:760px){.ver button{padding:0 8px;font-size:11px;letter-spacing:.04em}.hd{gap:10px!important}.btn-sm{padding:0 12px;letter-spacing:.06em}.mark img{height:38px}}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,4,7,.7),rgba(7,4,7,0) 45%),linear-gradient(0deg,rgba(7,4,7,.92),rgba(7,4,7,0) 45%)}
 .load{display:none}
 .load i{display:block;width:0;height:100%;background:var(--pink);transition:width .4s var(--ease)}
@@ -127,7 +130,6 @@ img{max-width:100%;display:block}
     <canvas id="cv" role="img" aria-label="A ballerina in a tutu dances on a dark stage as you scroll."></canvas>
     <div class="shade"></div>
     <div class="load" id="load"><i id="loadBar"></i></div>
-    <div class="ver" id="ver" role="group" aria-label="Dancer in the scroll film"><button type="button" data-set="real" aria-pressed="true">Real</button><button type="button" data-set="rendered" aria-pressed="false">Rendered</button></div>
     <div class="intro" id="intro">
       <h1><span>American</span><span>Contemporary</span><span>Ballet</span></h1>
       <p>2026 – 2027 season</p>
@@ -540,7 +542,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
     if (idx !== ch) setChapter(idx);
   }
 
-  const hd = $('hd'), close = $('visit');
+  const hd = $('hd'), close = $('visit'), ver = $('ver');
   const bg = $('bg'), bgv = $('bgv'), vbtn = $('vbtn');
 
   // ---- main loop: ease the playhead toward the scroll position ----
@@ -560,6 +562,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
     const ct = close.getBoundingClientRect().top;
     hd.classList.toggle('on-pink', ct <= 36);
     hd.classList.toggle('solid', film.getBoundingClientRect().bottom < 80);
+    ver.classList.toggle('off', film.getBoundingClientRect().bottom < innerHeight - 80);
     vbtn.classList.toggle('show', film.getBoundingClientRect().bottom < innerHeight - 80 && ct > innerHeight - 80);
     requestAnimationFrame(tick);
   }
