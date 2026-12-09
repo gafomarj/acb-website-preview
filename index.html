@@ -13,7 +13,7 @@
 <style>
 /* Minimal and readable: one display face, one text face, black, white and one pink.
    Body text 18px+, secondary text at 85% white, never below 15px. */
-:root{color-scheme:dark;--bg:#070407;--ink:#f7ecf1;--mute:rgba(247,236,241,.84);--pink:#ff4f9a;--noir:#120509;--line:rgba(247,236,241,.2);--ease:cubic-bezier(.22,.8,.16,1);--disp:Newsreader,Georgia,"Times New Roman",serif;--text:Jost,Futura,"Avenir Next",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#070407;--ink:#f7ecf1;--mute:rgba(247,236,241,.84);--pink:#e598b4;--noir:#120509;--line:rgba(247,236,241,.2);--ease:cubic-bezier(.22,.8,.16,1);--disp:Newsreader,Georgia,"Times New Roman",serif;--text:Jost,Futura,"Avenir Next",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
@@ -85,7 +85,7 @@ img{max-width:100%;display:block}
 .onvid :is(p,dd,dt,li,blockquote,small,span){text-shadow:0 1px 16px rgba(7,4,7,.85)}
 .film{position:relative;z-index:1;height:560svh;background:#000}
 .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;filter:saturate(.5) brightness(.95)} /* softens the rendered pink glow */
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,4,7,.7),rgba(7,4,7,0) 45%),linear-gradient(0deg,rgba(7,4,7,.92),rgba(7,4,7,0) 45%)}
 .load{position:absolute;inset:0 0 auto;height:2px;z-index:2;transition:opacity .9s}
 .load i{display:block;width:0;height:100%;background:var(--pink);transition:width .4s var(--ease)}
