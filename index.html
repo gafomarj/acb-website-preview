@@ -141,13 +141,12 @@ img{max-width:100%;display:block}
 .s-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px}
 .s-head .lede{margin-top:0;max-width:36ch}
 .s-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.s-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5.5vw,80px);align-items:start;margin-top:56px}
-.poster{position:sticky;top:100px;aspect-ratio:1500/931;overflow:hidden;background:#000}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
-.poster img.on{opacity:1}
+.prods{margin-top:56px}
 .prods{border-top:1px solid var(--line)}
-.prod{display:grid;gap:10px;padding:34px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
-.thumb{display:none;width:100%;aspect-ratio:1500/931;object-fit:cover;margin-bottom:12px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:10px;padding:34px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.prod>*{grid-column:1}
+.prod>.p-b{grid-column:2;grid-row:1 / span 3;align-self:center;margin-top:0}
+.prod>.perfs{grid-column:1 / -1}
 .p-t{font:400 clamp(34px,3.8vw,52px)/1.05 var(--disp);letter-spacing:-.01em;transition:color .5s var(--ease)}
 .p-d{font-size:18px}
 .p-d b{font-weight:500;color:var(--pink)}
@@ -162,7 +161,7 @@ img{max-width:100%;display:block}
 .perf a:hover{background:var(--pink);border-color:var(--pink);color:var(--noir)}
 .perf.out>div>span{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(247,236,241,.5)}
 .perf.out>div>small{color:var(--pink)}
-@media(max-width:760px){.s-grid{grid-template-columns:minmax(0,1fr);margin-top:24px}.poster{display:none}.thumb{display:block}}
+@media(max-width:760px){.prods{margin-top:28px}.prod{grid-template-columns:minmax(0,1fr)}.prod>.p-b{grid-column:1;grid-row:auto;margin-top:10px}}
 </style>
 <section class="band onvid" id="season">
   <div class="wrap">
@@ -178,12 +177,9 @@ img{max-width:100%;display:block}
         </div>
       </div>
     </div>
-    <div class="s-grid">
-      <figure class="poster" id="poster" aria-hidden="true"></figure>
       <ol class="prods" id="prods">
         <noscript><li class="prod"><h3 class="p-t">Season XV</h3><p class="p-l">The Nutcracker Suite, Nov 28 – Dec 24. Jazz II: Birth of Cool, Mar 12 – Apr 3. Summer Premieres, Jun 4 – 19.</p><div class="p-b"><a class="pill" href="https://us.patronbase.com/_ACBDances/Productions">Buy tickets</a></div></li></noscript>
       </ol>
-    </div>
   </div>
 </section>
 
@@ -355,18 +351,18 @@ img{max-width:100%;display:block}
 const BOX = 'https://us.patronbase.com/_ACBDances/Productions/';
 const WAITLIST = 'tickets@acbdances.com';
 const SHOWS = [
-  { id: 'nutcracker', title: 'The Nutcracker Suite', img: 'img/acb-nutcracker.webp', url: BOX + '32/Performances', price: '$75–$135',
+  { id: 'nutcracker', title: 'The Nutcracker Suite', url: BOX + '32/Performances', price: '$75–$135',
     blurb: 'ACB’s immersive winter wonderland. Music by Tchaikovsky, 75 minutes.',
     perfs: ['2026-11-28 14:00','2026-11-28 17:00','2026-11-29 14:00','2026-11-29 17:00','2026-12-03 20:00 sold','2026-12-04 20:00 sold',
       '2026-12-05 14:00 sold','2026-12-05 17:00','2026-12-06 14:00 sold','2026-12-06 17:00 sold','2026-12-10 20:00','2026-12-11 20:00',
       '2026-12-12 14:00 sold','2026-12-12 17:00','2026-12-13 14:00 sold','2026-12-13 17:00','2026-12-17 20:00','2026-12-18 20:00',
       '2026-12-19 14:00 sold','2026-12-19 17:00','2026-12-20 14:00 sold','2026-12-20 17:00 sold','2026-12-23 20:00','2026-12-24 13:00 sold'] },
-  { id: 'jazz', title: 'Jazz II: Birth of Cool', img: 'img/acb-jazz.webp', url: BOX + '34/Performances', price: '$65–$140',
+  { id: 'jazz', title: 'Jazz II: Birth of Cool', url: BOX + '34/Performances', price: '$65–$140',
     blurb: 'Jazz I was New Orleans at the end of the 1920s. Now, the Birth of Cool.',
     note: { '2027-03-12': 'Opening night, champagne reception' },
     perfs: ['2027-03-12 20:00','2027-03-13 20:00','2027-03-19 20:00','2027-03-20 20:00','2027-03-25 20:00','2027-03-26 20:00',
       '2027-03-27 20:00','2027-04-01 20:00','2027-04-02 20:00','2027-04-03 20:00'] },
-  { id: 'summer', title: 'Summer Premieres', img: 'img/acb-summer.webp', url: BOX + '35/Performances', price: '$65–$140',
+  { id: 'summer', title: 'Summer Premieres', url: BOX + '35/Performances', price: '$65–$140',
     blurb: 'Ballet’s great legacy beside new ballets made in LA, for LA.',
     perfs: ['2027-06-04 20:00','2027-06-05 20:00','2027-06-11 20:00','2027-06-12 20:00','2027-06-17 20:00','2027-06-18 20:00','2027-06-19 20:00'] },
 ];
@@ -398,7 +394,7 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
   const status = s => s.playing ? 'Now playing' : 'Opens ' + fmtMD.format(s.left[0].at);
 
   // ---- season list ----
-  const list = document.getElementById('prods'), poster = document.getElementById('poster');
+  const list = document.getElementById('prods');
   list.innerHTML = shows.map((s, i) => {
     const rows = s.left.map(p => {
       const label = fmtDay.format(p.at) + ', ' + fmtTime(p.at);
@@ -409,7 +405,6 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
       return `<li class="perf${p.sold ? ' out' : ''}"><div><span>${label}</span>${note}</div>${act}</li>`;
     }).join('');
     return `<li class="prod${i ? '' : ' on'}" id="show-${s.id}">
-      <img class="thumb" src="${s.img}" alt="" loading="lazy">
       <h3 class="p-t">${esc(s.title)}</h3>
       <p class="p-d"><b>${status(s)}</b> · ${s.dates} · <span style="white-space:nowrap">${s.price}</span></p>
       <p class="p-l">${esc(s.blurb)}</p>
@@ -417,10 +412,9 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
       <ul class="perfs" id="perfs-${s.id}" hidden aria-label="Performances of ${esc(s.title)}">${rows}</ul>
     </li>`;
   }).join('') || '<li class="prod"><p class="p-l">The next season will be announced soon. <a href="https://us.patronbase.com/_ACBDances/Productions">See the box office</a>.</p></li>';
-  poster.innerHTML = shows.map((s, i) => `<img${i ? '' : ' class="on"'} src="${s.img}" alt="">`).join('');
 
-  const prods = [...list.querySelectorAll('.prod')], posters = [...poster.querySelectorAll('img')];
-  const pick = i => { prods.forEach((q, j) => q.classList.toggle('on', i === j)); posters.forEach((im, j) => im.classList.toggle('on', i === j)); };
+  const prods = [...list.querySelectorAll('.prod')];
+  const pick = i => prods.forEach((q, j) => q.classList.toggle('on', i === j));
   const toggle = (el, v) => {
     const b = el.querySelector('.p-b button'), ul = el.querySelector('.perfs');
     if (!b) return;
