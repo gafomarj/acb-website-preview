@@ -88,6 +88,11 @@ img{max-width:100%;display:block}
 .film{position:relative;z-index:1;height:560svh;background:#000}
 .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv.cg{filter:saturate(.5) brightness(.95)}
+.ver{position:absolute;top:84px;right:max(5vw,20px);z-index:3;display:flex;border:1px solid rgba(247,236,241,.45)}
+.ver button{min-height:32px;padding:0 12px;border:0;background:transparent;color:var(--mute);font:500 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ver button[aria-pressed=true]{background:var(--ink);color:var(--noir)}
+@media(max-width:760px){.ver{top:76px}}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,4,7,.7),rgba(7,4,7,0) 45%),linear-gradient(0deg,rgba(7,4,7,.92),rgba(7,4,7,0) 45%)}
 .load{display:none}
 .load i{display:block;width:0;height:100%;background:var(--pink);transition:width .4s var(--ease)}
@@ -122,6 +127,7 @@ img{max-width:100%;display:block}
     <canvas id="cv" role="img" aria-label="A ballerina in a tutu dances on a dark stage as you scroll."></canvas>
     <div class="shade"></div>
     <div class="load" id="load"><i id="loadBar"></i></div>
+    <div class="ver" id="ver" role="group" aria-label="Dancer in the scroll film"><button type="button" data-set="real" aria-pressed="true">Real</button><button type="button" data-set="rendered" aria-pressed="false">Rendered</button></div>
     <div class="intro" id="intro">
       <h1><span>American</span><span>Contemporary</span><span>Ballet</span></h1>
       <p>2026 – 2027 season</p>
@@ -450,29 +456,33 @@ const DUR = 7.5; // length of the scroll film's timeline in seconds
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
-  // ---- frames: load the first frame, then coarse-to-fine so scrubbing works early ----
-  const frames = new Array(N);
-  let loaded = 0, dirty = true;
+  // ---- frames: two sets (real footage, and the earlier rendered dancer) for the comparison toggle.
+  //      Each loads the first frame, then coarse-to-fine so scrubbing works early. ----
+  const SETS = { real: { dir: 'frames', frames: new Array(N), next: 0 }, rendered: { dir: 'frames-rendered', frames: new Array(N), next: 0 } };
+  let set = SETS.real, frames = set.frames, dirty = true, active = 0;
   const order = [], seen = new Set();
   for (const step of [N, 24, 12, 6, 3, 1]) for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-  const src = i => 'frames/f' + String(i).padStart(3, '0') + '.webp';
-  let next = 0, active = 0;
-  const done1 = () => {
-    loaded++; active--; dirty = true;
-    loadBar.style.width = Math.round(loaded / N * 100) + '%';
-    if (loaded >= N) load.classList.add('done');
-    pump();
-  };
+  const src = (st, i) => st.dir + '/f' + String(i).padStart(3, '0') + '.webp';
   function pump() {
-    while (active < 6 && next < order.length) {
-      const i = order[next++]; active++;
+    const st = set;
+    while (active < 6 && st.next < order.length) {
+      const i = order[st.next++]; active++;
       const im = new Image();
-      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { frames[i] = im; done1(); }); };
-      im.onerror = done1;
-      im.src = src(i);
+      const done = () => { active--; if (st === set) dirty = true; pump(); };
+      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { st.frames[i] = im; done(); }); };
+      im.onerror = done;
+      im.src = src(st, i);
     }
   }
   pump();
+  // comparison toggle (top right of the stage): real ballerina / rendered dancer
+  const verBtns = [...document.querySelectorAll('#ver button')];
+  verBtns.forEach(btn => btn.addEventListener('click', () => {
+    set = SETS[btn.dataset.set]; frames = set.frames;
+    verBtns.forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    cv.classList.toggle('cg', btn.dataset.set === 'rendered');
+    dirty = true; pump();
+  }));
   const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } return null; };
 
   // ---- canvas ----
